@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EU AI Act Statutory Risk & Technical Audit Engine (Regulation 2024/1689)</title>
+    <style>
+        :root {
+            --bg-primary: #0a0e14;
+            --bg-secondary: #121824;
+            --bg-tertiary: #1c2433;
+            --border: #2d384e;
+            --text-main: #e2e8f0;
+            --text-muted: #8e9bb0;
+            --accent: #10b981;
+            --accent-focus: #059669;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { margin-bottom: 35px; border-bottom: 1px solid var(--border); padding-bottom: 20px; text-align: center; }
+        header h1 { font-size: 2.2rem; color: #ffffff; margin-bottom: 6px; }
+        header p { color: var(--text-muted); font-size: 1.05rem; }
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        .card h2 { font-size: 1.25rem; color: #ffffff; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label.title { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text-main); }
+        .hint { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; }
+        .option { display: block; background: var(--bg-tertiary); padding: 10px 14px; border-radius: 6px; border: 1px solid var(--border); margin-bottom: 8px; cursor: pointer; }
+        .option:hover { border-color: var(--accent); }
+        .option input { margin-right: 10px; }
+        .btn-submit {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s ease;
+        }
+        .btn-submit:hover { background: var(--accent-focus); }
+        #results-panel { display: none; margin-top: 30px; }
+        .statutory-badge { display: inline-block; padding: 6px 14px; border-radius: 4px; font-weight: 700; margin-bottom: 15px; }
+        .badge-danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid var(--danger); }
+        .badge-warning { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid var(--warning); }
+        .badge-info { background: rgba(59, 130, 246, 0.15); color: var(--info); border: 1px solid var(--info); }
+        .badge-success { background: rgba(16, 185, 129, 0.15); color: var(--accent); border: 1px solid var(--accent); }
+        .compliance-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        .compliance-table th, .compliance-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+        .compliance-table th { background: var(--bg-tertiary); }
+        .btn-export { background: var(--bg-tertiary); border: 1px solid var(--border); color: var(--text-main); padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: 600; margin-right: 10px; }
+        .btn-export:hover { background: var(--border); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>EU AI Act Risk Classification Engine</h1>
+        <p>Statutory Compliance Assessment under Regulation (EU) 2024/1689</p>
+    </header>
+
+    <form id="auditForm">
+        <div class="card">
+            <h2>1. Article 5 — Prohibited Practices Evaluation</h2>
+            <div class="form-group">
+                <label class="title">Does your system deploy subliminal techniques, deceptive manipulation, or social scoring?</label>
+                <span class="hint">Includes behavioral manipulation causing physical/psychological harm, or scoring people based on social behavior.</span>
+                <label class="option"><input type="radio" name="art5_prohibited" value="yes"> Yes (Prohibited System)</label>
+                <label class="option"><input type="radio" name="art5_prohibited" value="no" checked> No (Pass)</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>2. Annex III — High-Risk Domain Audit</h2>
+            <div class="form-group">
+                <label class="title">Does your AI application operate in any of these statutory domains?</label>
+                <label class="option"><input type="checkbox" name="annex3_domain" value="biometrics"> Biometrics / Emotion Recognition</label>
+                <label class="option"><input type="checkbox" name="annex3_domain" value="infrastructure"> Critical Infrastructure Safety Components</label>
+                <label class="option"><input type="checkbox" name="annex3_domain" value="education"> Educational / Vocational Admissions or Student Evaluation</label>
+                <label class="option"><input type="checkbox" name="annex3_domain" value="employment"> Employment, Resume Screening, or Worker Management</label>
+                <label class="option"><input type="checkbox" name="annex3_domain" value="credit"> Evaluation of Creditworthiness or Life/Health Insurance Pricing</label>
+                <label class="option"><input type="checkbox" name="annex3_domain" value="law_enforcement"> Law Enforcement, Migration, or Border Management</label>
+                <label class="option"><input type="checkbox" name="annex3_domain" value="none" checked> None of the above</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>3. Article 50 — Generative AI & Transparency Scope</h2>
+            <div class="form-group">
+                <label class="title">Does your system interact directly with humans or produce synthetic content?</label>
+                <label class="option"><input type="checkbox" name="art50_scope" value="human_interaction" checked> Interacts directly with natural persons (Chatbots, Assistants)</label>
+                <label class="option"><input type="checkbox" name="art50_scope" value="synthetic_media" checked> Generates synthetic audio, image, video, or text content</label>
+                <label class="option"><input type="checkbox" name="art50_scope" value="deepfake"> Generates deepfakes resembling real persons, events, or places</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>4. Foundational Intelligence Layer</h2>
+            <div class="form-group">
+                <label class="title">What is your model architecture?</label>
+                <label class="option"><input type="radio" name="model_source" value="api_wrapper" checked> Downstream API Wrapper (OpenAI GPT-4, Anthropic Claude, Mistral API)</label>
+                <label class="option"><input type="radio" name="model_source" value="open_weights"> Self-Hosted Open Weights Model (Llama 3, Mistral 7B, Qwen)</label>
+                <label class="option"><input type="radio" name="model_source" value="custom_trained"> Proprietary Custom-Trained Foundation Model</label>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="computeAudit()">Run Statutory Audit</button>
+    </form>
+
+    <div id="results-panel" class="card">
+        <h2>Audit Results & Statutory Classification</h2>
+        <div id="badge-container"></div>
+        <p id="narrative-text" style="margin-bottom: 15px; font-size: 1rem;"></p>
+
+        <table class="compliance-table">
+            <thead>
+                <tr>
+                    <th>Statutory Article</th>
+                    <th>Legal Mandate</th>
+                    <th>Operational Action Required</th>
+                </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+        </table>
+
+        <div style="margin-top: 20px;">
+            <button class="btn-export" onclick="exportReport('md')">Download Audit File (.MD)</button>
+            <button class="btn-export" onclick="exportReport('json')">Export Audit Schema (.JSON)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let reportData = {};
+
+    function computeAudit() {
+        const isProhibited = document.querySelector('input[name="art5_prohibited"]:checked').value === 'yes';
+        const annex3Items = Array.from(document.querySelectorAll('input[name="annex3_domain"]:checked')).map(e => e.value);
+        const art50Items = Array.from(document.querySelectorAll('input[name="art50_scope"]:checked')).map(e => e.value);
+        const modelSource = document.querySelector('input[name="model_source"]:checked').value;
+
+        const resultsPanel = document.getElementById('results-panel');
+        const badgeContainer = document.getElementById('badge-container');
+        const narrative = document.getElementById('narrative-text');
+        const matrixBody = document.getElementById('matrix-body');
+
+        resultsPanel.style.display = 'block';
+        matrixBody.innerHTML = '';
+
+        let tier = "MINIMAL_RISK";
+        let badge = "";
+        let narrativeMsg = "";
+        let obligations = [];
+
+        if (isProhibited) {
+            tier = "PROHIBITED (Article 5)";
+            badge = '<div class="statutory-badge badge-danger">PROHIBITED SYSTEM — STRICT BAN</div>';
+            narrativeMsg = 'CRITICAL: Your system falls under Article 5 prohibited practices. Deployment or marketing in the EU carries penalties up to €35M or 7% of annual global turnover.';
+            obligations.push({ art: "Article 5", mandate: "Market Ban", action: "Cease deployment. Redesign core architecture to remove manipulation or unconsented tracking." });
+        } else if (annex3Items.some(item => item !== 'none')) {
+            tier = "HIGH RISK (Annex III)";
+            badge = '<div class="statutory-badge badge-warning">HIGH-RISK AI SYSTEM (Annex III)</div>';
+            narrativeMsg = 'Your system operates in an Annex III critical domain. You are mandated to maintain an Annex IV technical file, an Article 9 risk management system, and CE marking.';
+            obligations.push(
+                { art: "Article 9", mandate: "Risk Management", action: "Establish an ongoing FMEA risk matrix covering LLM failure modes." },
+                { art: "Article 11 & Annex IV", mandate: "Technical Documentation", action: "Complete and maintain an Annex IV Technical File before placing on the market." },
+                { art: "Article 14", mandate: "Human Oversight", action: "Implement deterministic human-in-the-loop review and kill-switch interceptors." },
+                { art: "Article 25", mandate: "Downstream Provider Allocation", action: "Execute upstream liability agreements confirming Zero Data Retention (ZDR) with API vendors." }
+            );
+        } else if (art50Items.length > 0) {
+            tier = "TRANSPARENCY RISK (Article 50)";
+            badge = '<div class="statutory-badge badge-info">ARTICLE 50 SPECIFIC TRANSPARENCY RISK</div>';
+            narrativeMsg = 'Your system is a generative or interactive AI application. You are legally required to provide unambiguous user disclosures and machine-readable synthetic watermarking.';
+            if (art50Items.includes('human_interaction')) {
+                obligations.push({ art: "Article 50(1)", mandate: "User AI Notification", action: "Explicitly notify natural persons they are interacting with an AI system." });
+            }
+            if (art50Items.includes('synthetic_media')) {
+                obligations.push({ art: "Article 50(2)", mandate: "Machine-Readable Metadata", action: "Inject technical provenance metadata (C2PA/IPTC tags) into generated media/text." });
+            }
+            if (art50Items.includes('deepfake')) {
+                obligations.push({ art: "Article 50(4)", mandate: "Deepfake Disclosures", action: "Display visible labels stating content has been synthetically generated." });
+            }
+        } else {
+            tier = "MINIMAL RISK";
+            badge = '<div class="statutory-badge badge-success">MINIMAL / NO DIRECT RISK</div>';
+            narrativeMsg = 'Your system does not trigger mandatory High-Risk or Article 50 tiers. Standard software governance and Article 4 AI literacy apply.';
+            obligations.push({ art: "Article 4", mandate: "AI Literacy", action: "Ensure internal staff operating the system understand its capabilities and limitations." });
+        }
+
+        badgeContainer.innerHTML = badge;
+        narrative.innerText = narrativeMsg;
+
+        obligations.forEach(ob => {
+            const row = document.createElement('tr');
+            row.innerHTML = `<td><strong>${ob.art}</strong></td><td>${ob.mandate}</td><td>${ob.action}</td>`;
+            matrixBody.appendChild(row);
+        });
+
+        reportData = {
+            timestamp: new Date().toISOString(),
+            regulation: "Regulation (EU) 2024/1689",
+            classification: tier,
+            architecture: modelSource,
+            obligations: obligations
+        };
+    }
+
+    function exportReport(format) {
+        if (!reportData.classification) return;
+        let content = "", filename = "", mime = "";
+
+        if (format === 'json') {
+            content = JSON.stringify(reportData, null, 2);
+            filename = `EU_AI_Act_Audit_${Date.now()}.json`;
+            mime = "application/json";
+        } else {
+            content = `# EU AI Act Statutory Compliance Audit Report\n\n`;
+            content += `**Date:** ${reportData.timestamp}\n`;
+            content += `**Classification Tier:** ${reportData.classification}\n`;
+            content += `**Model Sourcing:** ${reportData.architecture}\n\n`;
+            content += `## Mandatory Obligations\n\n`;
+            content += `| Article | Mandate | Action Required |\n|---|---|---|\n`;
+            reportData.obligations.forEach(o => {
+                content += `| ${o.art} | ${o.mandate} | ${o.action} |\n`;
+            });
+            filename = `EU_AI_Act_Audit_${Date.now()}.md`;
+            mime = "text/markdown";
+        }
+
+        const blob = new Blob([content], { type: mime });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+</body>
+</html>
