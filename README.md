@@ -10,7 +10,7 @@ This repository contains a zero-dependency, client-side compliance engine to eva
 - **Client-Side Export:** Generates standardized JSON & Markdown compliance summaries.
 
 ## Live Hosted Tool
-Test your application online: https://yourusername.github.io/eu-ai-act-audit/
+Test your application online: https://github.com/trouvaillxxc/eu-ai-act-audit/tree/main
 
 ## License
 MIT License - Developed for AI SaaS builders and engineering teams.
