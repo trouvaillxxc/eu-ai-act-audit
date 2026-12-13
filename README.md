@@ -3,6 +3,13 @@
 
 This repository contains a zero-dependency, client-side compliance engine to evaluate software applications, API wrappers, and agentic workflows against the statutory requirements of the **EU Artificial Intelligence Act**.
 
+## AI Agent Integration
+
+This scoping engine is available as an automated agent skill for Cursor, Claude Code, and Codex on Agensi:
+
+Run automated audits inside your agent workflow:
+https://www.agensi.io/skills/eu-ai-act-architecture-and-compliance-scoper
+
 ## Features
 - **Article 5 Audit:** Prohibited practices screening.
 - **Annex III Classification:** Statutory High-Risk domain evaluation.
